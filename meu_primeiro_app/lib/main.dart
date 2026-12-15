@@ -28,22 +28,44 @@ class TelaInterativa extends StatefulWidget {
 }
 
 class _TelaInterativaState extends State<TelaInterativa> {
-  // Variável que guarda a quantidade de cliques
   int _contador = 0;
+  Color _corDeFundo = Colors.white;
 
-  // Função que incrementa o contador e avisa o Flutter para desenhar a tela de novo
+  // Lista de cores de fundo suaves para alternar a cada clique
+  final List<Color> _cores = [
+    Colors.white,
+    Colors.lightBlue.shade50,
+    Colors.amber.shade50,
+    Colors.green.shade50,
+    Colors.purple.shade50,
+    Colors.orange.shade50,
+    Colors.pink.shade50,
+  ];
+
+  // Incrementa o contador e altera a cor de fundo
   void _incrementarContador() {
     setState(() {
       _contador++;
+      _corDeFundo = _cores[_contador % _cores.length];
+    });
+  }
+
+  // Reseta o contador e volta a cor de fundo original
+  void _zerarContador() {
+    setState(() {
+      _contador = 0;
+      _corDeFundo = Colors.white;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: _corDeFundo, // Cor de fundo dinâmica
       appBar: AppBar(
         title: const Text('Meu App Interativo'),
         backgroundColor: Colors.blueAccent,
+        foregroundColor: Colors.white,
         centerTitle: true,
       ),
       body: Center(
@@ -51,7 +73,7 @@ class _TelaInterativaState extends State<TelaInterativa> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Icon(
-              Icons.touch_app,
+              Icons.palette,
               size: 80,
               color: Colors.blueAccent,
             ),
@@ -69,14 +91,35 @@ class _TelaInterativaState extends State<TelaInterativa> {
               ),
             ),
             const SizedBox(height: 30),
-            ElevatedButton.icon(
-              onPressed: _incrementarContador,
-              icon: const Icon(Icons.add),
-              label: const Text('Clique Aqui!'),
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                textStyle: const TextStyle(fontSize: 18),
-              ),
+
+            // Fileira (Row) com os dois botões lado a lado
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _incrementarContador,
+                  icon: const Icon(Icons.add),
+                  label: const Text('Somar (+1)'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueAccent,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 12),
+                  ),
+                ),
+                const SizedBox(width: 15),
+                ElevatedButton.icon(
+                  onPressed: _zerarContador,
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Zerar'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.redAccent,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 12),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
